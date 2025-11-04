@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trợ lý AI cho Giáo viên</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.552.0",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.28.0"
+  }
+}
+</script>
+<style>
+  .card-container {
+    perspective: 1000px;
+  }
+  .card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+  }
+  .card-container.is-flipped .card-inner {
+    transform: rotateY(180deg);
+  }
+  .card-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+  }
+  
+  /* --- Giao diện Flashcard --- */
+
+  /* Cổ điển (Mặc định) */
+  .theme-classic-front {
+    background-color: #f3f4f6; /* bg-gray-100 */
+    color: #1f2937; /* text-gray-800 */
+    border: 1px solid #e5e7eb;
+  }
+  .theme-classic-back {
+    background-color: #4f46e5; /* bg-indigo-600 */
+    color: white;
+    transform: rotateY(180deg);
+  }
+
+  /* Vui nhộn */
+  .theme-playful-front {
+    background-color: #fef9c3; /* bg-yellow-100 */
+    color: #78350f; /* text-amber-900 */
+    border: 2px solid #fcd34d; /* border-amber-300 */
+  }
+  .theme-playful-back {
+    background-color: #14b8a6; /* bg-teal-500 */
+    color: white;
+    transform: rotateY(180deg);
+  }
+
+  /* Chuyên nghiệp */
+  .theme-professional-front {
+    background-color: #ffffff;
+    color: #111827; /* text-gray-900 */
+    border: 1px solid #d1d5db; /* border-gray-300 */
+  }
+  .theme-professional-back {
+    background-color: #374151; /* bg-gray-700 */
+    color: #f9fafb; /* text-gray-50 */
+    transform: rotateY(180deg);
+  }
+
+  /* Thiên nhiên */
+  .theme-nature-front {
+    background-color: #ecfdf5; /* bg-emerald-50 */
+    color: #064e3b; /* text-emerald-900 */
+    border: 1px solid #a7f3d0; /* border-emerald-200 */
+  }
+  .theme-nature-back {
+    background-color: #a16207; /* bg-yellow-700 */
+    color: #fefce8; /* text-yellow-50 */
+    transform: rotateY(180deg);
+  }
+  
+  @media print {
+    body * {
+      visibility: hidden;
+    }
+    #flashcard-print-area, #flashcard-print-area * {
+      visibility: visible;
+    }
+    #flashcard-print-area {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+    }
+    .flashcard-print-item {
+      page-break-inside: avoid;
+      border: 1px solid #ccc;
+      margin-bottom: 1rem;
+      padding: 1rem;
+      border-radius: 0.5rem;
+    }
+    .no-print {
+        display: none !important;
+    }
+  }
+
+  @keyframes fade-in-up {
+    from {
+      opacity: 0;
+      transform: translateY(20px) scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+  .animate-fade-in-up {
+    animation: fade-in-up 0.5s ease-out forwards;
+  }
+</style>
+</head>
+  <body class="bg-gray-100 dark:bg-gray-900">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>

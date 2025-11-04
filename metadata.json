@@ -1,0 +1,7 @@
+{
+  "name": "Trợ lý AI cho Giáo viên",
+  "description": "Bộ công cụ AI dành cho giáo viên, hỗ trợ soạn giáo án, tạo hình ảnh và video để tri ân ngày Nhà giáo Việt Nam (20/11). Ứng dụng này là một món quà thể hiện lòng biết ơn đối với sự cống hiến và vất vả của các nhà giáo.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
